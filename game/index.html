@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Coast Grand Prix</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Ember Coast Grand Prix: a top-down racing game. Drive with arrow keys or WASD."></canvas>
+
+<!-- Heads-up display: kept at the screen edges, off the road. -->
+<div id="hud" hidden>
+  <div id="hud-top-left">
+    <div id="position">6th</div>
+    <div id="lap">LAP 1/3</div>
+    <div id="race-time">0:00.00</div>
+  </div>
+  <div id="hud-top-right">
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="minimap-label">SUNSET BAY CIRCUIT</div>
+  </div>
+  <div id="hud-bottom-left">
+    <div id="lap-times-title">LAP TIMES</div>
+    <div id="lap-times"></div>
+    <div id="best-lap"></div>
+  </div>
+  <div id="hud-bottom-right">
+    <div id="speed">0</div>
+    <div id="speed-unit">km/h</div>
+  </div>
+  <div id="countdown" hidden></div>
+  <div id="message" hidden></div>
+  <button id="mute-btn" type="button" title="Mute (M)">SOUND ON</button>
+  <button id="pause-btn" type="button" title="Pause (P)">II PAUSE</button>
+</div>
+
+<!-- Title / menu screen -->
+<div id="menu" class="overlay">
+  <div class="panel">
+    <h1>EMBER COAST<br><span>GRAND PRIX</span></h1>
+    <p class="tagline">Sunset Bay Circuit &middot; 3 laps &middot; 6 cars &middot; one checkered flag</p>
+    <div class="car-pick" id="car-pick"></div>
+    <p class="controls">
+      <b>Drive:</b> &uarr;/W accelerate &nbsp;&middot;&nbsp; &darr;/S brake &amp; reverse &nbsp;&middot;&nbsp; &larr;&rarr;/A D steer<br>
+      <b>P</b> pause &nbsp;&middot;&nbsp; <b>R</b> restart &nbsp;&middot;&nbsp; <b>M</b> mute &nbsp;&middot;&nbsp; <b>Enter</b> start race
+    </p>
+    <button id="start-btn" type="button">START RACE</button>
+    <p class="hint">Stay on the asphalt. Brake early for the hairpin, carry speed through the sweeper, and mind the curbs &mdash; the field stays close for all three laps.</p>
+  </div>
+</div>
+
+<!-- Race complete screen -->
+<div id="results" class="overlay" hidden>
+  <div class="panel">
+    <h2 id="results-title">RACE COMPLETE</h2>
+    <p id="results-sub"></p>
+    <table id="results-table"></table>
+    <p id="results-best"></p>
+    <button id="again-btn" type="button">RACE AGAIN (R)</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

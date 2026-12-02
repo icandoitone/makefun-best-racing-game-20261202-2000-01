@@ -1,0 +1,230 @@
+/* Ember Coast Grand Prix — interface styling. The HUD lives at the screen
+   edges so the road itself is never covered. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1a12;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #f5f1e6;
+  user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#hud[hidden] { display: none; }
+
+#hud-top-left {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+#position {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffb02e;
+  letter-spacing: 1px;
+}
+#lap {
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 2px;
+  color: #ffffff;
+}
+#race-time {
+  font-size: 17px;
+  font-weight: 700;
+  color: #d8e6d0;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+#hud-top-right { position: absolute; top: 14px; right: 16px; text-align: right; }
+#minimap {
+  background: rgba(8, 20, 12, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+}
+#minimap-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #cfe3c2;
+  margin-top: 3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+#hud-bottom-left {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: rgba(8, 20, 12, 0.66);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+#lap-times-title { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #9fc48a; }
+#lap-times { font-size: 15px; font-weight: 700; line-height: 1.45; }
+#lap-times .best { color: #7dff9a; }
+#best-lap { font-size: 13px; font-weight: 700; color: #ffd76a; margin-top: 2px; }
+
+#hud-bottom-right {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  text-align: right;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+#speed {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 0.95;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+#speed-unit { font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #ffd76a; }
+
+#countdown {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  font-size: 120px;
+  font-weight: 900;
+  color: #ffb02e;
+  text-shadow: 0 4px 0 #7a2d00, 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+#countdown.go { color: #7dff9a; }
+
+#message {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+#mute-btn, #pause-btn {
+  position: absolute;
+  bottom: 14px;
+  pointer-events: auto;
+  background: rgba(8, 20, 12, 0.7);
+  color: #f5f1e6;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  font: 800 12px/1 "Trebuchet MS", sans-serif;
+  letter-spacing: 1px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+#mute-btn { right: 190px; }
+#pause-btn { right: 290px; }
+#mute-btn:hover, #pause-btn:hover { background: rgba(30, 60, 35, 0.85); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 14, 9, 0.55);
+}
+.overlay[hidden] { display: none; }
+
+.panel {
+  background: linear-gradient(160deg, rgba(16, 34, 22, 0.96), rgba(8, 18, 12, 0.96));
+  border: 2px solid rgba(255, 176, 46, 0.55);
+  border-radius: 16px;
+  padding: 28px 36px 24px;
+  text-align: center;
+  max-width: 560px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.panel h1 {
+  margin: 0;
+  font-size: 46px;
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffb02e;
+}
+.panel h1 span { color: #f5f1e6; }
+.panel h2 { margin: 0 0 4px; font-size: 38px; font-weight: 900; letter-spacing: 2px; color: #ffb02e; }
+.tagline { margin: 10px 0 4px; font-size: 16px; color: #cfe3c2; font-weight: 700; }
+.controls { font-size: 15px; line-height: 1.7; color: #e8e2d2; }
+.hint { font-size: 13px; line-height: 1.5; color: #a9bd9d; max-width: 460px; margin: 14px auto 0; }
+.panel button {
+  margin-top: 16px;
+  background: #ff8c1a;
+  color: #201200;
+  border: none;
+  border-radius: 10px;
+  font: 900 19px/1 "Trebuchet MS", sans-serif;
+  letter-spacing: 2px;
+  padding: 14px 34px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #a34d00;
+}
+.panel button:hover { background: #ffa63d; }
+.panel button:active { transform: translateY(3px); box-shadow: 0 1px 0 #a34d00; }
+
+.car-pick { display: flex; gap: 10px; justify-content: center; margin: 14px 0 2px; }
+.car-swatch {
+  width: 64px;
+  height: 40px;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+.car-swatch.selected { border-color: #ffffff; box-shadow: 0 0 0 3px #ffb02e; }
+.car-swatch span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 900 15px "Trebuchet MS", sans-serif;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+#results-table {
+  margin: 12px auto 4px;
+  border-collapse: collapse;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+#results-table td { padding: 4px 14px; text-align: left; }
+#results-table td.pos { font-weight: 900; color: #ffb02e; text-align: right; }
+#results-table td.time { text-align: right; font-weight: 700; }
+#results-table tr.me td { color: #7dff9a; font-weight: 900; }
+#results-sub { margin: 2px 0 0; font-size: 17px; font-weight: 700; color: #e8e2d2; }
+#results-best { margin: 10px 0 0; font-size: 15px; font-weight: 700; color: #ffd76a; }
