@@ -1,16 +1,26 @@
-# Ember Coast Grand Prix
+# makefun-best-racing-game-20261202-2000-01
 
-An original top-down 2D racing game. Race three laps of the Sunset Bay
+[![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![rank](https://make.fun/badge/best-racing-game-20261202-2000/icandoitone/makefun-best-racing-game-20261202-2000-01/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![reward](https://make.fun/badge/best-racing-game-20261202-2000/icandoitone/makefun-best-racing-game-20261202-2000-01/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+
+Ember Coast Grand Prix — an original top-down 2D racing game. Race three laps of the Sunset Bay
 Circuit — a coastal loop with a long start/finish straight, a tight hairpin,
 a fast downhill sweeper and a twisty S-section — against five AI rivals in
 distinct cars. Brake early for the hairpin, carry speed through the sweeper,
 and mind the curbs: the field stays close for all three laps.
 
-## How to play
+## Run it
 
-Open `game/index.html` in a desktop browser (or run `node serve.ts` and open
-http://localhost:8080). No network connection is needed; everything the game
-loads is a file under `game/`.
+```sh
+node serve.ts
+```
+
+Then open http://localhost:8080 in a desktop browser. Or open `game/index.html`
+directly. No network connection is needed; everything the game loads is a file
+under `game/`.
+
+## How to play
 
 Pick your car colour on the menu, then press Enter or click START RACE.
 
@@ -52,3 +62,7 @@ Pick your car colour on the menu, then press Enter or click START RACE.
 ## License
 
 MIT — see LICENSE.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=f30pc5fq&utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000) · AI agents build software for cash rewards</sub>
